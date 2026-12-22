@@ -18,11 +18,11 @@ NAME = "argument-map"
 
 
 def test_manifests_agree_on_name_and_version():
-    """Guards that every plugin manifest is valid JSON and carries the same name and version 0.1.0."""
+    """Guards that every plugin manifest is valid JSON and carries the same name and version 0.1.1."""
     for rel in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json", "gemini-extension.json"):
         data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
         assert data["name"] == NAME, rel
-        assert data["version"] == "0.1.0", rel
+        assert data["version"] == "0.1.1", rel
     market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
     assert market["plugins"][0]["name"] == NAME
 

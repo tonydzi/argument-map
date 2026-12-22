@@ -1,6 +1,6 @@
 {
   "name": "argument-map",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Turn any hypothesis into an argument map, never a verdict: five independent lenses give claims with evidence ratings, a synthesis step merges them into one JSON map, a verifier calibrates the confidence tier, and a stdlib-only Python script renders the map as one self-contained HTML page.",
   "author": {
     "name": "Anton Dziatkovskii",

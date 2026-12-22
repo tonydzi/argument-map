@@ -231,6 +231,8 @@ def main(argv=None):
         return EXIT_UNUSABLE
     try:
         data = json.loads(raw.decode("utf-8-sig"))  # utf-8-sig also accepts a file saved with a BOM
+        # A lone surrogate ("\\ud800") parses as JSON but cannot be printed or written to a page.
+        json.dumps(data, ensure_ascii=False).encode("utf-8")
     except (UnicodeDecodeError, ValueError, RecursionError) as e:
         print(f"error: {args.map_json} is not valid UTF-8 JSON: {e}", file=sys.stderr)
         return EXIT_UNUSABLE
