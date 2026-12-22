@@ -1,0 +1,39 @@
+{
+  "name": "argument-map",
+  "version": "0.1.0",
+  "description": "Turn any hypothesis into an argument map, never a verdict: five independent lenses give claims with evidence ratings, a synthesis step merges them into one JSON map, a verifier calibrates the confidence tier, and a stdlib-only Python script renders the map as one self-contained HTML page.",
+  "author": {
+    "name": "Anton Dziatkovskii",
+    "url": "https://github.com/tonydzi"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/tonydzi/argument-map",
+  "homepage": "https://github.com/tonydzi/argument-map",
+  "keywords": [
+    "argument-map",
+    "hypothesis",
+    "critical-thinking",
+    "research",
+    "steelman",
+    "multi-agent",
+    "evidence",
+    "dashboard"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Argument Map",
+    "shortDescription": "Map the arguments for and against any hypothesis",
+    "longDescription": "Turn any hypothesis into an argument map, never a verdict: five independent lenses give claims with evidence ratings, a synthesis step merges them into one JSON map, a verifier calibrates the confidence tier, and a stdlib-only Python script renders the map as one self-contained HTML page.",
+    "developerName": "Anton Dziatkovskii",
+    "category": "Productivity",
+    "capabilities": [
+      "Read"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
+    "defaultPrompt": [
+      "Build an argument map for the hypothesis: remote work lowers team productivity."
+    ],
+    "websiteURL": "https://github.com/tonydzi/argument-map"
+  }
+}

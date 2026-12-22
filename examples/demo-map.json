@@ -1,0 +1,183 @@
+{
+  "hypothesis": "Remote work lowers team productivity",
+  "lenses": [
+    {
+      "lens": "Consensus",
+      "stance_summary": "There is no single mainstream answer. Published studies point in different directions depending on the kind of work, on whether the arrangement is fully remote or hybrid, and on how productivity is measured.",
+      "points": [
+        {
+          "claim": "Results differ by task type: individual, well-specified work tends to hold up remotely, while work that depends on spontaneous coordination shows more problems.",
+          "direction": "context",
+          "evidence_quality": "moderate",
+          "reasoning": "The pattern repeats across field studies of call centres, software teams and professional services, but each study covers one employer."
+        },
+        {
+          "claim": "Hybrid schedules are reported as roughly neutral for measured output in the experiments that exist.",
+          "direction": "against",
+          "evidence_quality": "moderate",
+          "reasoning": "A randomized trial at one large technology company compared a hybrid group with an office group and reported no difference in performance reviews or promotions."
+        }
+      ],
+      "confidence_note": "Moderate that the answer is 'it depends'; low that any single number generalizes."
+    },
+    {
+      "lens": "Skeptic",
+      "stance_summary": "The hypothesis as worded is too broad to be true or false. 'Productivity' and 'team' are undefined, and most evidence measures individuals, not teams.",
+      "points": [
+        {
+          "claim": "Many studies measure individual output (calls handled, tickets closed), which says little about team-level output.",
+          "direction": "against",
+          "evidence_quality": "strong",
+          "reasoning": "This is visible in the study designs themselves: the unit of measurement is the worker."
+        },
+        {
+          "claim": "Self-reported productivity in surveys is biased by who chose to work remotely.",
+          "direction": "context",
+          "evidence_quality": "moderate",
+          "reasoning": "People who prefer remote work select into it; without random assignment the comparison mixes preference with effect."
+        }
+      ],
+      "confidence_note": "High that the wording needs narrowing before any test."
+    },
+    {
+      "lens": "Frontier",
+      "stance_summary": "The strongest version of the hypothesis is about fully remote teams doing interdependent creative work, where communication costs and weaker ties plausibly reduce joint output.",
+      "points": [
+        {
+          "claim": "An analysis of communication data at one large software company found that company-wide remote work made collaboration networks more static and more siloed.",
+          "direction": "for",
+          "evidence_quality": "moderate",
+          "reasoning": "Published peer-reviewed study of one employer; it measures communication patterns, not output."
+        },
+        {
+          "claim": "A laboratory and field experiment found that pairs generated fewer creative ideas over video than in person.",
+          "direction": "for",
+          "evidence_quality": "moderate",
+          "reasoning": "Randomized design, but the task is short idea generation, which is only one part of team work."
+        },
+        {
+          "claim": "A study of one IT services firm found longer hours with roughly flat output after a switch to remote work, which implies lower output per hour.",
+          "direction": "for",
+          "evidence_quality": "weak",
+          "reasoning": "Single firm, observed during an abrupt forced switch, so it mixes remote work with the disruption itself."
+        }
+      ],
+      "confidence_note": "Speculative for the broad claim; plausible for the narrow version."
+    },
+    {
+      "lens": "Historian",
+      "stance_summary": "Workplace changes have repeatedly been sold with confident productivity claims in both directions, and measurement usually arrived years later.",
+      "points": [
+        {
+          "claim": "Open-plan offices were adopted on the promise of more collaboration; later field measurements at specific companies found less face-to-face interaction after the change.",
+          "direction": "context",
+          "evidence_quality": "moderate",
+          "reasoning": "Shows that the intuitive direction of a workplace effect can be wrong, which cuts against trusting intuition here too."
+        },
+        {
+          "claim": "An early randomized experiment at a large travel agency found that call-centre staff working from home performed better than the office group.",
+          "direction": "against",
+          "evidence_quality": "strong",
+          "reasoning": "Random assignment and objective output measures, but individual routine work at one firm."
+        }
+      ],
+      "confidence_note": "Base rate: confident early claims about workplace design are often revised once measured."
+    },
+    {
+      "lens": "ExperimentalDesign",
+      "stance_summary": "The question is testable inside one organization at low cost if teams, not individuals, are the unit and the output metric is fixed in advance.",
+      "points": [
+        {
+          "claim": "Randomly assign comparable teams to remote and co-located schedules for a fixed period and compare a team-level output metric chosen before the start.",
+          "direction": "context",
+          "evidence_quality": "theoretical",
+          "reasoning": "Random assignment removes self-selection; a pre-registered metric removes after-the-fact metric shopping."
+        }
+      ],
+      "confidence_note": "The design is standard; the hard part is agreeing on the output metric."
+    }
+  ],
+  "map": {
+    "hypothesis": "Remote work lowers team productivity",
+    "confidence_tier": "speculative",
+    "confidence_rationale": "The broad claim is not supported as worded: randomized evidence on individuals and hybrid schedules points to neutral or positive effects, while the evidence for harm concerns communication patterns and short creative tasks, not measured team output.",
+    "pre_calibration_tier": "emerging",
+    "for_arguments": [
+      {
+        "point": "Company-wide remote work made collaboration networks more static and siloed at one large software company.",
+        "quality": "moderate",
+        "source_lens": "Frontier"
+      },
+      {
+        "point": "Pairs generated fewer creative ideas over video than in person in a randomized experiment.",
+        "quality": "moderate",
+        "source_lens": "Frontier"
+      },
+      {
+        "point": "One IT services firm saw longer hours with roughly flat output after an abrupt switch to remote work.",
+        "quality": "weak",
+        "source_lens": "Frontier"
+      }
+    ],
+    "against_arguments": [
+      {
+        "point": "A randomized experiment at a large travel agency found better performance for call-centre staff working from home.",
+        "quality": "strong",
+        "source_lens": "Historian"
+      },
+      {
+        "point": "A randomized hybrid-schedule trial at one large technology company reported no difference in performance reviews or promotions.",
+        "quality": "moderate",
+        "source_lens": "Consensus"
+      },
+      {
+        "point": "Most studies measure individual output, so they cannot show a team-level decline.",
+        "quality": "strong",
+        "source_lens": "Skeptic"
+      }
+    ],
+    "historical_analogs": [
+      "Open-plan offices: adopted for collaboration, later measured at specific companies as reducing face-to-face interaction.",
+      "Early work-from-home trials for routine individual work: expected to hurt output, measured as helping it."
+    ],
+    "open_questions": [
+      "What is the output metric for a team, as opposed to the sum of individual outputs?",
+      "Does the effect differ between fully remote and hybrid schedules?",
+      "How much of any measured decline comes from an abrupt switch rather than from remote work itself?",
+      "Do effects on mentoring and skill growth show up only after several years?"
+    ],
+    "decisive_experiment": {
+      "description": "Inside one organization, randomly assign comparable teams to fully remote or co-located work for one quarter and compare a team-level output metric that was fixed before the start.",
+      "why_decisive": "Random assignment at team level removes self-selection, and a metric chosen in advance cannot be picked to fit the result.",
+      "rough_cost": "Mostly coordination time; no new tooling is required."
+    },
+    "map_summary": "Illustrative demo map written by hand to show the format; it is not a research result. The evidence splits by task type and by measurement: neutral or positive for individual and hybrid work, negative signals for communication structure and short creative tasks. Team-level output has rarely been measured directly.",
+    "verdict": "No verdict - see the confidence tier and the open questions.",
+    "calibration": {
+      "claim_audits": [
+        {
+          "claim": "Collaboration networks became more static and siloed.",
+          "support": "partial",
+          "note": "Supported for communication patterns at one employer; it is not a measurement of output."
+        },
+        {
+          "claim": "Call-centre staff working from home performed better.",
+          "support": "supported",
+          "note": "Randomized design with objective output measures; limited to individual routine work."
+        },
+        {
+          "claim": "Most studies measure individual output.",
+          "support": "supported",
+          "note": "Follows from the study designs cited by the lenses."
+        }
+      ],
+      "calibrated_tier": "speculative",
+      "tier_changed": true,
+      "calibration_rationale": "The synthesis proposed 'emerging', but no audited claim measures team-level output directly, and the claims for the hypothesis come from a single lens. The tier is lowered to 'speculative'.",
+      "flags": [
+        "All arguments for the hypothesis come from one lens (Frontier).",
+        "Sources are described in general terms in this demo and were not re-checked."
+      ]
+    }
+  }
+}

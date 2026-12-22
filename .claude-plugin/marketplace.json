@@ -1,0 +1,15 @@
+{
+  "name": "argument-map",
+  "description": "Argument map skill by Anton Dziatkovskii, packaged as a Claude Code plugin.",
+  "owner": {
+    "name": "Anton Dziatkovskii",
+    "url": "https://github.com/tonydzi"
+  },
+  "plugins": [
+    {
+      "name": "argument-map",
+      "source": "./",
+      "description": "Turn any hypothesis into an argument map with evidence ratings and a confidence tier, never a verdict."
+    }
+  ]
+}
