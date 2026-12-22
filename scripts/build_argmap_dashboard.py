@@ -209,6 +209,7 @@ def calib_box(mp):
     audits = []
     for a in as_list(cal.get("claim_audits")):
         if not isinstance(a, dict):
+            # A bare string audit is shown as a claim with no support level instead of crashing the page.
             a = {"claim": a}
         color = SUPPORT_COLOR.get(key(a.get("support")), FALLBACK_COLOR)
         audits.append(
@@ -354,13 +355,20 @@ def main(argv=None):
 
     generated = None if args.no_timestamp else datetime.now().strftime("%Y-%m-%d %H:%M")
     page = build(data, generated=generated)
+    # Encode before the file is opened: JSON may carry a lone surrogate (\ud800), which cannot be
+    # written as UTF-8. Failing here leaves no half-written page behind. updated: 2026-12-22
     try:
-        with open(args.out_html, "w", encoding="utf-8") as f:
-            f.write(page)
+        payload = page.encode("utf-8")
+    except UnicodeEncodeError as e:
+        print(f"error: {args.map_json} holds text that is not valid Unicode: {e.reason}", file=sys.stderr)
+        return EXIT_INPUT_INVALID
+    try:
+        with open(args.out_html, "wb") as f:
+            f.write(payload)
     except OSError as e:
         print(f"error: cannot write output file {args.out_html}: {e.strerror or e}", file=sys.stderr)
         return EXIT_OUTPUT_FAILED
-    print(f"OK -> {args.out_html} ({len(page.encode('utf-8'))} bytes)")
+    print(f"OK -> {args.out_html} ({len(payload)} bytes)")
     return EXIT_OK
 
 

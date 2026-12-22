@@ -134,6 +134,7 @@ def _calibration(mp, path, problems):
     _text(cal, "calibration_rationale", here, problems)
     _string_list(cal, "flags", here, problems)
 
+    # Cross-field rules run only on valid tiers, so one bad enum does not produce a second finding.
     calibrated = cal.get("calibrated_tier")
     tier = mp.get("confidence_tier")
     if calibrated in TIERS and tier in TIERS and calibrated != tier:
@@ -157,6 +158,7 @@ def _map(mp, path, problems):
     elif not isinstance(mp["decisive_experiment"], dict):
         problems.append(f"{path}.decisive_experiment: must be an object, got {type(mp['decisive_experiment']).__name__}")
     else:
+        # rough_cost is the only optional field of the experiment: a map may not know the cost yet.
         here = f"{path}.decisive_experiment"
         _text(mp["decisive_experiment"], "description", here, problems)
         _text(mp["decisive_experiment"], "why_decisive", here, problems)
@@ -172,6 +174,7 @@ def _lenses(data, problems):
     for i, lens in enumerate(lenses or []):
         here = f"$.lenses[{i}]"
         if not isinstance(lens, dict):
+            # Report the wrong type once and skip its fields: they cannot be read from a non-object.
             problems.append(f"{here}: must be an object, got {type(lens).__name__}")
             continue
         _text(lens, "lens", here, problems)
